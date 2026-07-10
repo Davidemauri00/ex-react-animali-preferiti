@@ -10,20 +10,24 @@
     <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
     <script type="text/babel">
-      const { useState } = React;
-      const listaAnimali = () => {
-
+      const ListaAnimali = () => {
+        const animals = ['cane', 'gatto', 'falco', 'capra'];
+        return (
+          <details>
+            <summary><strong>Animali</strong></summary>
+            <ul>
+              {animals.map((a, index) => {<li key={index}>{a}</li>})}
+            </ul>
+          </details>
+        )
 
       }
-
-
-
     </script>
     <script type="text/babel">
       const { createRoot } = ReactDOM;
-      const liAnimal = document.querySelector('.lista-animali');
+      const liAnimal = document.querySelector(".lista-animali");
       const root = createRoot(liAnimal);
-      root.render(<listaAnimali/>);
+      root.render(<ListaAnimali/>);
     </script>
 </head>
 <body>
